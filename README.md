@@ -5,9 +5,7 @@ Website kenangan statis konsep "Keberangkatan Berikutnya": enam bab polaroid, vi
 ## Struktur
 
 - `index.html` — halaman statis mandiri (CSS/JS inline, tanpa dependensi eksternal)
-- `assets/photos/` — 85 foto arsip WebP + foto bab ter-crop + easter egg
-- `assets/videos/` — 11 video MP4 vertikal terkompresi
-- `assets/posters/` — poster WebP untuk tiap video
+- `assets-b64/` — media ter-encode base64 (foto WebP, video MP4, poster); `index.html` men-decode-nya di browser menjadi blob, jadi tidak perlu file binary di repo
 
 ## Deploy (GitHub Pages)
 

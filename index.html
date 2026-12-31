@@ -284,7 +284,7 @@ document.querySelectorAll('.reel video').forEach(v=>v.addEventListener('play',()
   const vio=new IntersectionObserver(es=>es.forEach(e=>{
     if(!e.isIntersecting)return; vio.unobserve(e.target);
     const v=e.target; if(!v.dataset.b64Src||v.src)return;
-    load(v.dataset.b64Src).then(url=>{if(!v.src){v.src=url; v.load();}}).catch(()=>{});
+    load(v.dataset.b64Src).then(url=>{if(!v.src){v.src=url; v.load();} v.controls=true;}).catch(()=>{});
   }),{rootMargin:'250px'});
   function watch(root){
     root.querySelectorAll('img[src^="assets/"]').forEach(img=>{
@@ -294,7 +294,7 @@ document.querySelectorAll('.reel video').forEach(v=>v.addEventListener('play',()
       if(v.dataset.b64Poster)return; v.dataset.b64Poster=v.getAttribute('poster'); v.dataset.b64=v.dataset.b64Poster; v.removeAttribute('poster'); io.observe(v);
     });
     root.querySelectorAll('video[src^="assets/"]').forEach(v=>{
-      if(v.dataset.b64Src)return; v.dataset.b64Src=v.getAttribute('src'); v.removeAttribute('src');
+      if(v.dataset.b64Src)return; v.dataset.b64Src=v.getAttribute('src'); v.removeAttribute('src'); if(!v.closest('#lightbox'))v.controls=false;
       if(v.autoplay||v.closest('#lightbox')){
         load(v.dataset.b64Src).then(url=>{v.src=url; v.load(); v.play&&v.play().catch(()=>{});}).catch(()=>{});
       }else{
@@ -308,7 +308,7 @@ document.querySelectorAll('.reel video').forEach(v=>v.addEventListener('play',()
     const v=e.target.closest&&e.target.closest('video');
     if(!v||!v.dataset.b64Src||v.src)return;
     e.preventDefault();
-    load(v.dataset.b64Src).then(url=>{v.src=url; v.load(); v.play().catch(()=>{});}).catch(()=>{});
+    load(v.dataset.b64Src).then(url=>{v.src=url; v.load(); v.controls=true; v.play().catch(()=>{});}).catch(()=>{});
   },true);
 })();
 </script>

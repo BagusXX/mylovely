@@ -84,6 +84,28 @@ dialog#lightbox::backdrop{background:rgba(4,8,6,.92)}
 .lb-bar .lab{flex:1;text-align:center;color:#cfe0d2}
 .lb button{background:#1d2b21;color:var(--cream);border:1px solid #3a4a3e;border-radius:999px;padding:10px 16px;font-weight:700;cursor:pointer}
 </style>
+<link rel="manifest" href="./manifest.webmanifest">
+<meta name="theme-color" content="#0e2a1e">
+<style>
+.chip,.egg-btn,.lb button,.putar{min-height:48px;min-width:48px}
+.egg-btn{color:#c5dabf}
+.ch-head{display:grid;grid-template-columns:auto 1fr;column-gap:12px;row-gap:4px}
+.ch-head h2{line-height:1.13}
+.ch-date{grid-column:2;margin:0}
+#tiket{scroll-margin-top:55px;margin:28px 0 16px}
+#tiket .btn{margin-top:14px}
+#tiket .heart{font-size:.93rem;margin-top:24px;background:none;color:var(--maroon);border:1px solid currentColor;padding:10px 24px;min-height:48px}
+#tiket .count{font-size:.8rem}
+.reel,#lbMedia{position:relative}
+.putar{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);border:0;border-radius:25px;padding:12px 22px;background:var(--yellow);color:var(--ink);font-size:1rem;font-weight:700;white-space:nowrap;cursor:pointer}
+.lb .putar{background:var(--yellow);color:var(--ink)}
+.lb-bar{gap:6px}.lb-bar .lab{font-size:.85rem}.lb-bar button{padding:8px}
+.lb video{aspect-ratio:9/16}.lb img:not([src]){min-height:140px}
+.card img{aspect-ratio:3/4;object-fit:cover;color:var(--paper)}
+.card button:focus-visible{outline:3px solid var(--yellow);outline-offset:-4px}
+@media(max-height:470px){.hero{padding:12px}.board{padding:14px}.rows,.hero-note{display:none}.board h1{font-size:2.5rem;margin-top:6px}.hero .btn{margin-top:10px}.lb img,.lb video{max-height:55svh}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::after,*::before{transition:none!important;animation:none!important}.burst{display:none}}
+</style>
 </head>
 <body>
 <header class="hero">
@@ -99,81 +121,88 @@ dialog#lightbox::backdrop{background:rgba(4,8,6,.92)}
     </div>
     <a class="btn" href="#bab1">Mulai perjalanan ↓</a>
   </div>
-  <p class="hero-note">Enam bab kenangan, dari selempang sidang sampai papan keberangkatan yang menyala kuning.</p>
+  <p class="hero-note">Riz, dari semua foto kita, ada satu yang bikin aku pengin nulis sesuatu buat kamu.</p>
 </header>
 <nav class="progress" aria-label="Kemajuan perjalanan"><div class="progress-inner"><span class="progress-label">Perjalanan</span><div class="dots" id="dots"></div></div></nav>
 <main>
 <section class="chapter" id="bab1" data-chapter="1">
 <div class="ch-head"><span class="ch-num">BAB 01</span><h2>Menuju Makmur</h2><span class="ch-date">Juli 2025</span></div>
-<p class="ch-text">Bab pertama dibuka dengan selempang dan senyum paling lega. Satu pencapaian besar, dirayakan berdua.</p>
-<div class="strip"><figure class="polaroid" style="--r:-2deg"><button class="ph" data-open="assets/photos/hero-sidang.webp" data-label="Juli 2025" aria-label="Buka foto Juli 2025"><img src="assets/photos/hero-sidang.webp" alt="Kenangan Riza dan Surya, Juli 2025" loading="lazy" decoding="async"></button><figcaption>Juli 2025</figcaption></figure>
-<figure class="polaroid" style="--r:1.5deg"><button class="ph" data-open="assets/photos/p001.webp" data-label="Juli 2025" aria-label="Buka foto Juli 2025"><img src="assets/photos/p001.webp" alt="Kenangan Riza dan Surya, Juli 2025" loading="lazy" decoding="async"></button><figcaption>Juli 2025</figcaption></figure>
-<figure class="polaroid" style="--r:-1deg"><button class="ph" data-open="assets/photos/p005.webp" data-label="Juli 2025" aria-label="Buka foto Juli 2025"><img src="assets/photos/p005.webp" alt="Kenangan Riza dan Surya, Juli 2025" loading="lazy" decoding="async"></button><figcaption>Juli 2025</figcaption></figure>
-<figure class="polaroid" style="--r:2deg"><button class="ph" data-open="assets/photos/p010.webp" data-label="Juli 2025" aria-label="Buka foto Juli 2025"><img src="assets/photos/p010.webp" alt="Kenangan Riza dan Surya, Juli 2025" loading="lazy" decoding="async"></button><figcaption>Juli 2025</figcaption></figure>
-<figure class="polaroid" style="--r:-1.5deg"><button class="ph" data-open="assets/photos/p015.webp" data-label="Juli 2025" aria-label="Buka foto Juli 2025"><img src="assets/photos/p015.webp" alt="Kenangan Riza dan Surya, Juli 2025" loading="lazy" decoding="async"></button><figcaption>Juli 2025</figcaption></figure></div>
+<p class="ch-text">Dulu aku bangga banget sama selempang itu. Sekarang kalau lihat foto ini, aku senangnya karena kamu ada di sebelahku.</p>
+<div class="strip"><figure class="polaroid" style="--r:-2deg"><button class="ph" data-open="assets/photos/hero-sidang.webp" data-label="Juli 2025" aria-label="Buka foto Juli 2025"><img data-preview="assets/photos/hero-sidang.webp" alt="Kenangan Riza dan Surya, Juli 2025" loading="lazy" decoding="async"></button><figcaption>Juli 2025</figcaption></figure>
+<figure class="polaroid" style="--r:1.5deg"><button class="ph" data-open="assets/photos/p001.webp" data-label="Juli 2025" aria-label="Buka foto Juli 2025"><img data-preview="assets/photos/p001.webp" alt="Kenangan Riza dan Surya, Juli 2025" loading="lazy" decoding="async"></button><figcaption>Juli 2025</figcaption></figure>
+<figure class="polaroid" style="--r:-1deg"><button class="ph" data-open="assets/photos/p005.webp" data-label="Juli 2025" aria-label="Buka foto Juli 2025"><img data-preview="assets/photos/p005.webp" alt="Kenangan Riza dan Surya, Juli 2025" loading="lazy" decoding="async"></button><figcaption>Juli 2025</figcaption></figure>
+<figure class="polaroid" style="--r:2deg"><button class="ph" data-open="assets/photos/p010.webp" data-label="Juli 2025" aria-label="Buka foto Juli 2025"><img data-preview="assets/photos/p010.webp" alt="Kenangan Riza dan Surya, Juli 2025" loading="lazy" decoding="async"></button><figcaption>Juli 2025</figcaption></figure>
+<figure class="polaroid" style="--r:-1.5deg"><button class="ph" data-open="assets/photos/p015.webp" data-label="Juli 2025" aria-label="Buka foto Juli 2025"><img data-preview="assets/photos/p015.webp" alt="Kenangan Riza dan Surya, Juli 2025" loading="lazy" decoding="async"></button><figcaption>Juli 2025</figcaption></figure></div>
 <div class="stamp-row"><span class="stamp" data-stamp="1">✓ TERLALUI</span></div>
 </section>
 <section class="chapter" id="bab2" data-chapter="2">
 <div class="ch-head"><span class="ch-num">BAB 02</span><h2>Teras Hijau</h2><span class="ch-date">Maret 2026</span></div>
-<p class="ch-text">Hijau di mana-mana, tawa yang tidak dibuat-buat. Momen sederhana yang terasa seperti pulang.</p>
-<div class="strip"><figure class="polaroid" style="--r:-2deg"><button class="ph" data-open="assets/photos/p021.webp" data-label="Maret 2026" aria-label="Buka foto Maret 2026"><img src="assets/photos/p021.webp" alt="Kenangan Riza dan Surya, Maret 2026" loading="lazy" decoding="async"></button><figcaption>Maret 2026</figcaption></figure>
-<figure class="polaroid" style="--r:1.5deg"><button class="ph" data-open="assets/photos/p023.webp" data-label="Maret 2026" aria-label="Buka foto Maret 2026"><img src="assets/photos/p023.webp" alt="Kenangan Riza dan Surya, Maret 2026" loading="lazy" decoding="async"></button><figcaption>Maret 2026</figcaption></figure>
-<figure class="polaroid" style="--r:-1deg"><button class="ph" data-open="assets/photos/p025.webp" data-label="Maret 2026" aria-label="Buka foto Maret 2026"><img src="assets/photos/p025.webp" alt="Kenangan Riza dan Surya, Maret 2026" loading="lazy" decoding="async"></button><figcaption>Maret 2026</figcaption></figure>
-<figure class="polaroid" style="--r:2deg"><button class="ph" data-open="assets/photos/p027.webp" data-label="Maret 2026" aria-label="Buka foto Maret 2026"><img src="assets/photos/p027.webp" alt="Kenangan Riza dan Surya, Maret 2026" loading="lazy" decoding="async"></button><figcaption>Maret 2026</figcaption></figure></div>
+<p class="ch-text">Coba tebak, aku lebih dulu ingat warna terasnya atau gaya kamu yang satu tangan di pinggang itu?</p>
+<div class="strip"><figure class="polaroid" style="--r:-2deg"><button class="ph" data-open="assets/photos/p021.webp" data-label="Maret 2026" aria-label="Buka foto Maret 2026"><img data-preview="assets/photos/p021.webp" alt="Kenangan Riza dan Surya, Maret 2026" loading="lazy" decoding="async"></button><figcaption>Maret 2026</figcaption></figure>
+<figure class="polaroid" style="--r:1.5deg"><button class="ph" data-open="assets/photos/p023.webp" data-label="Maret 2026" aria-label="Buka foto Maret 2026"><img data-preview="assets/photos/p023.webp" alt="Kenangan Riza dan Surya, Maret 2026" loading="lazy" decoding="async"></button><figcaption>Maret 2026</figcaption></figure>
+<figure class="polaroid" style="--r:-1deg"><button class="ph" data-open="assets/photos/p025.webp" data-label="Maret 2026" aria-label="Buka foto Maret 2026"><img data-preview="assets/photos/p025.webp" alt="Kenangan Riza dan Surya, Maret 2026" loading="lazy" decoding="async"></button><figcaption>Maret 2026</figcaption></figure>
+<figure class="polaroid" style="--r:2deg"><button class="ph" data-open="assets/photos/p027.webp" data-label="Maret 2026" aria-label="Buka foto Maret 2026"><img data-preview="assets/photos/p027.webp" alt="Kenangan Riza dan Surya, Maret 2026" loading="lazy" decoding="async"></button><figcaption>Maret 2026</figcaption></figure></div>
 <div class="stamp-row"><span class="stamp" data-stamp="2">✓ TERLALUI</span></div>
 </section>
 <section class="chapter" id="bab3" data-chapter="3">
 <div class="ch-head"><span class="ch-num">BAB 03</span><h2>April Dibuka</h2><span class="ch-date">April 2026</span></div>
-<p class="ch-text">Bulan baru, cerita baru. Foto-foto awal April yang menyimpan banyak senyum kecil.</p>
-<div class="strip"><figure class="polaroid" style="--r:-2deg"><button class="ph" data-open="assets/photos/p028.webp" data-label="April 2026" aria-label="Buka foto April 2026"><img src="assets/photos/p028.webp" alt="Kenangan Riza dan Surya, April 2026" loading="lazy" decoding="async"></button><figcaption>April 2026</figcaption></figure>
-<figure class="polaroid" style="--r:1.5deg"><button class="ph" data-open="assets/photos/p030.webp" data-label="April 2026" aria-label="Buka foto April 2026"><img src="assets/photos/p030.webp" alt="Kenangan Riza dan Surya, April 2026" loading="lazy" decoding="async"></button><figcaption>April 2026</figcaption></figure>
-<figure class="polaroid" style="--r:-1deg"><button class="ph" data-open="assets/photos/p032.webp" data-label="April 2026" aria-label="Buka foto April 2026"><img src="assets/photos/p032.webp" alt="Kenangan Riza dan Surya, April 2026" loading="lazy" decoding="async"></button><figcaption>April 2026</figcaption></figure>
-<figure class="polaroid" style="--r:2deg"><button class="ph" data-open="assets/photos/p033.webp" data-label="April 2026" aria-label="Buka foto April 2026"><img src="assets/photos/p033.webp" alt="Kenangan Riza dan Surya, April 2026" loading="lazy" decoding="async"></button><figcaption>April 2026</figcaption></figure></div>
+<p class="ch-text">Dua tangan di pipi, bibir dimajuin sedikit. Curang, Riz. Aku lagi milih foto, malah senyum-senyum sendiri.</p>
+<div class="strip"><figure class="polaroid" style="--r:-2deg"><button class="ph" data-open="assets/photos/p028.webp" data-label="April 2026" aria-label="Buka foto April 2026"><img data-preview="assets/photos/p028.webp" alt="Kenangan Riza dan Surya, April 2026" loading="lazy" decoding="async"></button><figcaption>April 2026</figcaption></figure>
+<figure class="polaroid" style="--r:1.5deg"><button class="ph" data-open="assets/photos/p030.webp" data-label="April 2026" aria-label="Buka foto April 2026"><img data-preview="assets/photos/p030.webp" alt="Kenangan Riza dan Surya, April 2026" loading="lazy" decoding="async"></button><figcaption>April 2026</figcaption></figure>
+<figure class="polaroid" style="--r:-1deg"><button class="ph" data-open="assets/photos/p032.webp" data-label="April 2026" aria-label="Buka foto April 2026"><img data-preview="assets/photos/p032.webp" alt="Kenangan Riza dan Surya, April 2026" loading="lazy" decoding="async"></button><figcaption>April 2026</figcaption></figure>
+<figure class="polaroid" style="--r:2deg"><button class="ph" data-open="assets/photos/p033.webp" data-label="April 2026" aria-label="Buka foto April 2026"><img data-preview="assets/photos/p033.webp" alt="Kenangan Riza dan Surya, April 2026" loading="lazy" decoding="async"></button><figcaption>April 2026</figcaption></figure></div>
 <div class="stamp-row"><span class="stamp" data-stamp="3">✓ TERLALUI</span></div>
 </section>
 <section class="chapter" id="bab4" data-chapter="4">
 <div class="ch-head"><span class="ch-num">BAB 04</span><h2>Malam di Stasiun</h2><span class="ch-date">April 2026</span></div>
-<p class="ch-text">Papan keberangkatan menyala kuning, dan dua orang ini tetap memilih tujuan yang sama: berdua.</p>
-<div class="strip"><figure class="polaroid" style="--r:-2deg"><button class="ph" data-open="assets/photos/p034.webp" data-label="April 2026" aria-label="Buka foto April 2026"><img src="assets/photos/p034.webp" alt="Kenangan Riza dan Surya, April 2026" loading="lazy" decoding="async"></button><figcaption>April 2026</figcaption></figure>
-<figure class="polaroid" style="--r:1.5deg"><button class="ph" data-open="assets/photos/p038.webp" data-label="April 2026" aria-label="Buka foto April 2026"><img src="assets/photos/p038.webp" alt="Kenangan Riza dan Surya, April 2026" loading="lazy" decoding="async"></button><figcaption>April 2026</figcaption></figure>
-<figure class="polaroid" style="--r:-1deg"><button class="ph" data-open="assets/photos/p059.webp" data-label="April 2026" aria-label="Buka foto April 2026"><img src="assets/photos/p059.webp" alt="Kenangan Riza dan Surya, April 2026" loading="lazy" decoding="async"></button><figcaption>April 2026</figcaption></figure>
-<figure class="polaroid" style="--r:2deg"><button class="ph" data-open="assets/photos/p042.webp" data-label="April 2026" aria-label="Buka foto April 2026"><img src="assets/photos/p042.webp" alt="Kenangan Riza dan Surya, April 2026" loading="lazy" decoding="async"></button><figcaption>April 2026</figcaption></figure>
-<figure class="polaroid" style="--r:-1.5deg"><button class="ph" data-open="assets/photos/p048.webp" data-label="April 2026" aria-label="Buka foto April 2026"><img src="assets/photos/p048.webp" alt="Kenangan Riza dan Surya, April 2026" loading="lazy" decoding="async"></button><figcaption>April 2026</figcaption></figure></div>
+<p class="ch-text">Ingat foto di bawah papan kuning ini, ya. Ada satu hal kecil yang baru aku sadari.</p>
+<div class="strip"><figure class="polaroid" style="--r:-2deg"><button class="ph" data-open="assets/photos/p059.webp" data-label="April 2026" aria-label="Buka foto April 2026"><img data-preview="assets/photos/p059.webp" alt="Kenangan Riza dan Surya, April 2026" loading="lazy" decoding="async"></button><figcaption>April 2026</figcaption></figure>
+<figure class="polaroid" style="--r:1.5deg"><button class="ph" data-open="assets/photos/p038.webp" data-label="April 2026" aria-label="Buka foto April 2026"><img data-preview="assets/photos/p038.webp" alt="Kenangan Riza dan Surya, April 2026" loading="lazy" decoding="async"></button><figcaption>April 2026</figcaption></figure>
+<figure class="polaroid" style="--r:-1deg"><button class="ph" data-open="assets/photos/p034.webp" data-label="April 2026" aria-label="Buka foto April 2026"><img data-preview="assets/photos/p034.webp" alt="Kenangan Riza dan Surya, April 2026" loading="lazy" decoding="async"></button><figcaption>April 2026</figcaption></figure>
+<figure class="polaroid" style="--r:2deg"><button class="ph" data-open="assets/photos/p042.webp" data-label="April 2026" aria-label="Buka foto April 2026"><img data-preview="assets/photos/p042.webp" alt="Kenangan Riza dan Surya, April 2026" loading="lazy" decoding="async"></button><figcaption>April 2026</figcaption></figure>
+<figure class="polaroid" style="--r:-1.5deg"><button class="ph" data-open="assets/photos/p048.webp" data-label="April 2026" aria-label="Buka foto April 2026"><img data-preview="assets/photos/p048.webp" alt="Kenangan Riza dan Surya, April 2026" loading="lazy" decoding="async"></button><figcaption>April 2026</figcaption></figure></div>
 <div class="stamp-row"><span class="stamp" data-stamp="4">✓ TERLALUI</span></div>
 </section>
 <section class="chapter" id="bab5" data-chapter="5">
 <div class="ch-head"><span class="ch-num">BAB 05</span><h2>Hari yang Panjang</h2><span class="ch-date">April 2026</span></div>
-<p class="ch-text">Satu hari penuh cerita — dari pagi sampai malam, kameranya tidak pernah jauh.</p>
-<div class="strip"><figure class="polaroid" style="--r:-2deg"><button class="ph" data-open="assets/photos/p049.webp" data-label="April 2026" aria-label="Buka foto April 2026"><img src="assets/photos/p049.webp" alt="Kenangan Riza dan Surya, April 2026" loading="lazy" decoding="async"></button><figcaption>April 2026</figcaption></figure>
-<figure class="polaroid" style="--r:1.5deg"><button class="ph" data-open="assets/photos/p054.webp" data-label="April 2026" aria-label="Buka foto April 2026"><img src="assets/photos/p054.webp" alt="Kenangan Riza dan Surya, April 2026" loading="lazy" decoding="async"></button><figcaption>April 2026</figcaption></figure>
-<figure class="polaroid" style="--r:-1deg"><button class="ph" data-open="assets/photos/p064.webp" data-label="April 2026" aria-label="Buka foto April 2026"><img src="assets/photos/p064.webp" alt="Kenangan Riza dan Surya, April 2026" loading="lazy" decoding="async"></button><figcaption>April 2026</figcaption></figure>
-<figure class="polaroid" style="--r:2deg"><button class="ph" data-open="assets/photos/p069.webp" data-label="April 2026" aria-label="Buka foto April 2026"><img src="assets/photos/p069.webp" alt="Kenangan Riza dan Surya, April 2026" loading="lazy" decoding="async"></button><figcaption>April 2026</figcaption></figure></div>
+<p class="ch-text">Tanganku di dahi, kamu masih sempat manyun. Ini foto kita atau calon stiker WhatsApp, sih?</p>
+<div class="strip"><figure class="polaroid" style="--r:-2deg"><button class="ph" data-open="assets/photos/p049.webp" data-label="April 2026" aria-label="Buka foto April 2026"><img data-preview="assets/photos/p049.webp" alt="Kenangan Riza dan Surya, April 2026" loading="lazy" decoding="async"></button><figcaption>April 2026</figcaption></figure>
+<figure class="polaroid" style="--r:1.5deg"><button class="ph" data-open="assets/photos/p054.webp" data-label="April 2026" aria-label="Buka foto April 2026"><img data-preview="assets/photos/p054.webp" alt="Kenangan Riza dan Surya, April 2026" loading="lazy" decoding="async"></button><figcaption>April 2026</figcaption></figure>
+<figure class="polaroid" style="--r:-1deg"><button class="ph" data-open="assets/photos/p064.webp" data-label="April 2026" aria-label="Buka foto April 2026"><img data-preview="assets/photos/p064.webp" alt="Kenangan Riza dan Surya, April 2026" loading="lazy" decoding="async"></button><figcaption>April 2026</figcaption></figure>
+<figure class="polaroid" style="--r:2deg"><button class="ph" data-open="assets/photos/p069.webp" data-label="April 2026" aria-label="Buka foto April 2026"><img data-preview="assets/photos/p069.webp" alt="Kenangan Riza dan Surya, April 2026" loading="lazy" decoding="async"></button><figcaption>April 2026</figcaption></figure></div>
 <div class="stamp-row"><span class="stamp" data-stamp="5">✓ TERLALUI</span></div>
 </section>
 <section class="chapter" id="bab6" data-chapter="6">
 <div class="ch-head"><span class="ch-num">BAB 06</span><h2>Sampai Jumpa Lagi</h2><span class="ch-date">April 2026</span></div>
-<p class="ch-text">Bab terakhir di arsip ini, tapi jelas bukan akhir perjalanannya. Keberangkatan berikutnya selalu ada.</p>
-<div class="strip"><figure class="polaroid" style="--r:-2deg"><button class="ph" data-open="assets/photos/p070.webp" data-label="April 2026" aria-label="Buka foto April 2026"><img src="assets/photos/p070.webp" alt="Kenangan Riza dan Surya, April 2026" loading="lazy" decoding="async"></button><figcaption>April 2026</figcaption></figure>
-<figure class="polaroid" style="--r:1.5deg"><button class="ph" data-open="assets/photos/p074.webp" data-label="April 2026" aria-label="Buka foto April 2026"><img src="assets/photos/p074.webp" alt="Kenangan Riza dan Surya, April 2026" loading="lazy" decoding="async"></button><figcaption>April 2026</figcaption></figure>
-<figure class="polaroid" style="--r:-1deg"><button class="ph" data-open="assets/photos/p078.webp" data-label="April 2026" aria-label="Buka foto April 2026"><img src="assets/photos/p078.webp" alt="Kenangan Riza dan Surya, April 2026" loading="lazy" decoding="async"></button><figcaption>April 2026</figcaption></figure>
-<figure class="polaroid" style="--r:2deg"><button class="ph" data-open="assets/photos/p082.webp" data-label="April 2026" aria-label="Buka foto April 2026"><img src="assets/photos/p082.webp" alt="Kenangan Riza dan Surya, April 2026" loading="lazy" decoding="async"></button><figcaption>April 2026</figcaption></figure>
-<figure class="polaroid" style="--r:-1.5deg"><button class="ph" data-open="assets/photos/p085.webp" data-label="April 2026" aria-label="Buka foto April 2026"><img src="assets/photos/p085.webp" alt="Kenangan Riza dan Surya, April 2026" loading="lazy" decoding="async"></button><figcaption>April 2026</figcaption></figure></div>
+<p class="ch-text">Biasanya di sini kita bilang sampai ketemu lagi. Kali ini, sebelum kamu pulang, aku mau nitip sesuatu.</p>
+<div class="strip"><figure class="polaroid" style="--r:-2deg"><button class="ph" data-open="assets/photos/p070.webp" data-label="April 2026" aria-label="Buka foto April 2026"><img data-preview="assets/photos/p070.webp" alt="Kenangan Riza dan Surya, April 2026" loading="lazy" decoding="async"></button><figcaption>April 2026</figcaption></figure>
+<figure class="polaroid" style="--r:1.5deg"><button class="ph" data-open="assets/photos/p074.webp" data-label="April 2026" aria-label="Buka foto April 2026"><img data-preview="assets/photos/p074.webp" alt="Kenangan Riza dan Surya, April 2026" loading="lazy" decoding="async"></button><figcaption>April 2026</figcaption></figure>
+<figure class="polaroid" style="--r:-1deg"><button class="ph" data-open="assets/photos/p078.webp" data-label="April 2026" aria-label="Buka foto April 2026"><img data-preview="assets/photos/p078.webp" alt="Kenangan Riza dan Surya, April 2026" loading="lazy" decoding="async"></button><figcaption>April 2026</figcaption></figure>
+<figure class="polaroid" style="--r:2deg"><button class="ph" data-open="assets/photos/p082.webp" data-label="April 2026" aria-label="Buka foto April 2026"><img data-preview="assets/photos/p082.webp" alt="Kenangan Riza dan Surya, April 2026" loading="lazy" decoding="async"></button><figcaption>April 2026</figcaption></figure>
+<figure class="polaroid" style="--r:-1.5deg"><button class="ph" data-open="assets/photos/p085.webp" data-label="April 2026" aria-label="Buka foto April 2026"><img data-preview="assets/photos/p085.webp" alt="Kenangan Riza dan Surya, April 2026" loading="lazy" decoding="async"></button><figcaption>April 2026</figcaption></figure></div>
 <div class="stamp-row"><span class="stamp" data-stamp="6">✓ TERLALUI</span></div>
+</section>
+<section class="ticket" id="tiket">
+  <h2>Tiket Pulang</h2>
+  <p>Riz, kamu masih ingat foto kita di stasiun tadi?</p>
+  <a class="btn" href="./Tiket-Riza.html?dari=album">Buka tiketmu →</a>
+  <div><button class="heart" id="heartBtn">Tabur hati ♥</button></div>
+  <p class="count" aria-live="polite"><span id="heartCount">0</span> ketukan di layar ini</p>
 </section>
 <section aria-label="Video kenangan">
   <h2 class="section-title">Reels Perjalanan</h2>
   <p class="section-sub">Sebelas video vertikal. Ketuk untuk memutar — tidak ada yang berbunyi sendiri.</p>
-  <div class="reels"><figure class="reel"><video src="assets/videos/v01.mp4" poster="assets/posters/v01.webp" controls playsinline preload="none" aria-label="Video kenangan 1"></video><figcaption>April 2026</figcaption></figure>
-<figure class="reel"><video src="assets/videos/v02.mp4" poster="assets/posters/v02.webp" controls playsinline preload="none" aria-label="Video kenangan 2"></video><figcaption>April 2026</figcaption></figure>
-<figure class="reel"><video src="assets/videos/v03.mp4" poster="assets/posters/v03.webp" controls playsinline preload="none" aria-label="Video kenangan 3"></video><figcaption>April 2026</figcaption></figure>
-<figure class="reel"><video src="assets/videos/v04.mp4" poster="assets/posters/v04.webp" controls playsinline preload="none" aria-label="Video kenangan 4"></video><figcaption>April 2026</figcaption></figure>
-<figure class="reel"><video src="assets/videos/v05.mp4" poster="assets/posters/v05.webp" controls playsinline preload="none" aria-label="Video kenangan 5"></video><figcaption>April 2026</figcaption></figure>
-<figure class="reel"><video src="assets/videos/v06.mp4" poster="assets/posters/v06.webp" controls playsinline preload="none" aria-label="Video kenangan 6"></video><figcaption>April 2026</figcaption></figure>
-<figure class="reel"><video src="assets/videos/v07.mp4" poster="assets/posters/v07.webp" controls playsinline preload="none" aria-label="Video kenangan 7"></video><figcaption>April 2026</figcaption></figure>
-<figure class="reel"><video src="assets/videos/v08.mp4" poster="assets/posters/v08.webp" controls playsinline preload="none" aria-label="Video kenangan 8"></video><figcaption>April 2026</figcaption></figure>
-<figure class="reel"><video src="assets/videos/v09.mp4" poster="assets/posters/v09.webp" controls playsinline preload="none" aria-label="Video kenangan 9"></video><figcaption>April 2026</figcaption></figure>
-<figure class="reel"><video src="assets/videos/v10.mp4" poster="assets/posters/v10.webp" controls playsinline preload="none" aria-label="Video kenangan 10"></video><figcaption>April 2026</figcaption></figure>
-<figure class="reel"><video src="assets/videos/v11.mp4" poster="assets/posters/v11.webp" controls playsinline preload="none" aria-label="Video kenangan 11"></video><figcaption>April 2026</figcaption></figure></div>
+  <div class="reels"><figure class="reel"><video data-movie="assets/videos/v01.mp4" data-preview="assets/posters/v01.webp" playsinline preload="none" aria-label="Video kenangan 1"></video><figcaption>April 2026</figcaption></figure>
+<figure class="reel"><video data-movie="assets/videos/v02.mp4" data-preview="assets/posters/v02.webp" playsinline preload="none" aria-label="Video kenangan 2"></video><figcaption>April 2026</figcaption></figure>
+<figure class="reel"><video data-movie="assets/videos/v03.mp4" data-preview="assets/posters/v03.webp" playsinline preload="none" aria-label="Video kenangan 3"></video><figcaption>April 2026</figcaption></figure>
+<figure class="reel"><video data-movie="assets/videos/v04.mp4" data-preview="assets/posters/v04.webp" playsinline preload="none" aria-label="Video kenangan 4"></video><figcaption>April 2026</figcaption></figure>
+<figure class="reel"><video data-movie="assets/videos/v05.mp4" data-preview="assets/posters/v05.webp" playsinline preload="none" aria-label="Video kenangan 5"></video><figcaption>April 2026</figcaption></figure>
+<figure class="reel"><video data-movie="assets/videos/v06.mp4" data-preview="assets/posters/v06.webp" playsinline preload="none" aria-label="Video kenangan 6"></video><figcaption>April 2026</figcaption></figure>
+<figure class="reel"><video data-movie="assets/videos/v07.mp4" data-preview="assets/posters/v07.webp" playsinline preload="none" aria-label="Video kenangan 7"></video><figcaption>April 2026</figcaption></figure>
+<figure class="reel"><video data-movie="assets/videos/v08.mp4" data-preview="assets/posters/v08.webp" playsinline preload="none" aria-label="Video kenangan 8"></video><figcaption>April 2026</figcaption></figure>
+<figure class="reel"><video data-movie="assets/videos/v09.mp4" data-preview="assets/posters/v09.webp" playsinline preload="none" aria-label="Video kenangan 9"></video><figcaption>April 2026</figcaption></figure>
+<figure class="reel"><video data-movie="assets/videos/v10.mp4" data-preview="assets/posters/v10.webp" playsinline preload="none" aria-label="Video kenangan 10"></video><figcaption>April 2026</figcaption></figure>
+<figure class="reel"><video data-movie="assets/videos/v11.mp4" data-preview="assets/posters/v11.webp" playsinline preload="none" aria-label="Video kenangan 11"></video><figcaption>April 2026</figcaption></figure></div>
 </section>
 <section aria-label="Arsip semua kenangan">
   <h2 class="section-title">Semua Kenangan</h2>
@@ -186,31 +215,24 @@ dialog#lightbox::backdrop{background:rgba(4,8,6,.92)}
   </div>
   <div class="archive" id="archive"></div>
 </section>
-<section class="ticket">
-  <h2>Tiket Pulang</h2>
-  <p>Terima kasih sudah ikut perjalanan ini sampai bab terakhir. Arsipnya boleh habis, tapi orangnya jangan sampai lepas.</p>
-  <p>Riza &amp; Surya — keberangkatan berikutnya selalu ada.</p>
-  <button class="heart" id="heartBtn">Kirim hati ♥</button>
-  <p><span id="heartCount">0</span> hati terkirim</p>
-</section>
 </main>
 <footer>
   <div>My Lovely · Riza &amp; Surya</div>
   <button class="egg-btn" id="eggBtn">psst… ada yang tersembunyi</button>
-  <figure class="egg" id="egg"><img src="assets/photos/easter-egg.webp" alt="Riza di teras hijau" loading="lazy"><figcaption>Mandiri kelewatan 🙏</figcaption></figure>
+  <figure class="egg" id="egg"><img data-preview="assets/photos/easter-egg.webp" alt="Riza di teras hijau" loading="lazy"><figcaption>Mandiri kelewatan 🙏</figcaption></figure>
 </footer>
-<dialog id="lightbox"><div class="lb">
+<dialog id="lightbox" aria-label="Kenangan pilihan"><div class="lb">
   <div id="lbMedia"></div>
   <div class="lb-bar"><button id="lbPrev" aria-label="Sebelumnya">‹</button><span class="lab" id="lbLabel"></span><button id="lbNext" aria-label="Berikutnya">›</button><button id="lbClose">Tutup</button></div>
 </div></dialog>
 <script>
 const MEDIA=[{"t": "photo", "src": "assets/photos/p001.webp", "label": "Juli 2025", "ch": 1}, {"t": "photo", "src": "assets/photos/p002.webp", "label": "Juli 2025", "ch": 1}, {"t": "photo", "src": "assets/photos/p003.webp", "label": "Juli 2025", "ch": 1}, {"t": "photo", "src": "assets/photos/p004.webp", "label": "Juli 2025", "ch": 1}, {"t": "photo", "src": "assets/photos/p005.webp", "label": "Juli 2025", "ch": 1}, {"t": "photo", "src": "assets/photos/p006.webp", "label": "Juli 2025", "ch": 1}, {"t": "photo", "src": "assets/photos/p007.webp", "label": "Juli 2025", "ch": 1}, {"t": "photo", "src": "assets/photos/p008.webp", "label": "Juli 2025", "ch": 1}, {"t": "photo", "src": "assets/photos/p009.webp", "label": "Juli 2025", "ch": 1}, {"t": "photo", "src": "assets/photos/p010.webp", "label": "Juli 2025", "ch": 1}, {"t": "photo", "src": "assets/photos/p011.webp", "label": "Juli 2025", "ch": 1}, {"t": "photo", "src": "assets/photos/p012.webp", "label": "Juli 2025", "ch": 1}, {"t": "photo", "src": "assets/photos/p013.webp", "label": "Juli 2025", "ch": 1}, {"t": "photo", "src": "assets/photos/p014.webp", "label": "Juli 2025", "ch": 1}, {"t": "photo", "src": "assets/photos/p015.webp", "label": "Juli 2025", "ch": 1}, {"t": "photo", "src": "assets/photos/p016.webp", "label": "Juli 2025", "ch": 1}, {"t": "photo", "src": "assets/photos/p017.webp", "label": "Juli 2025", "ch": 1}, {"t": "photo", "src": "assets/photos/p018.webp", "label": "Juli 2025", "ch": 1}, {"t": "photo", "src": "assets/photos/p019.webp", "label": "Juli 2025", "ch": 1}, {"t": "photo", "src": "assets/photos/p020.webp", "label": "Juli 2025", "ch": 1}, {"t": "photo", "src": "assets/photos/p021.webp", "label": "Maret 2026", "ch": 2}, {"t": "photo", "src": "assets/photos/p022.webp", "label": "Maret 2026", "ch": 2}, {"t": "photo", "src": "assets/photos/p023.webp", "label": "Maret 2026", "ch": 2}, {"t": "photo", "src": "assets/photos/p024.webp", "label": "Maret 2026", "ch": 2}, {"t": "photo", "src": "assets/photos/p025.webp", "label": "Maret 2026", "ch": 2}, {"t": "photo", "src": "assets/photos/p026.webp", "label": "Maret 2026", "ch": 2}, {"t": "photo", "src": "assets/photos/p027.webp", "label": "Maret 2026", "ch": 2}, {"t": "photo", "src": "assets/photos/p028.webp", "label": "April 2026", "ch": 3}, {"t": "photo", "src": "assets/photos/p029.webp", "label": "April 2026", "ch": 3}, {"t": "photo", "src": "assets/photos/p030.webp", "label": "April 2026", "ch": 3}, {"t": "photo", "src": "assets/photos/p031.webp", "label": "April 2026", "ch": 3}, {"t": "photo", "src": "assets/photos/p032.webp", "label": "April 2026", "ch": 3}, {"t": "photo", "src": "assets/photos/p033.webp", "label": "April 2026", "ch": 3}, {"t": "video", "src": "assets/videos/v01.mp4", "poster": "assets/posters/v01.webp", "label": "April 2026", "ch": 3}, {"t": "photo", "src": "assets/photos/p034.webp", "label": "April 2026", "ch": 4}, {"t": "photo", "src": "assets/photos/p035.webp", "label": "April 2026", "ch": 4}, {"t": "photo", "src": "assets/photos/p036.webp", "label": "April 2026", "ch": 4}, {"t": "photo", "src": "assets/photos/p037.webp", "label": "April 2026", "ch": 4}, {"t": "photo", "src": "assets/photos/p038.webp", "label": "April 2026", "ch": 4}, {"t": "photo", "src": "assets/photos/p039.webp", "label": "April 2026", "ch": 4}, {"t": "photo", "src": "assets/photos/p040.webp", "label": "April 2026", "ch": 4}, {"t": "photo", "src": "assets/photos/p041.webp", "label": "April 2026", "ch": 4}, {"t": "photo", "src": "assets/photos/p042.webp", "label": "April 2026", "ch": 4}, {"t": "photo", "src": "assets/photos/p043.webp", "label": "April 2026", "ch": 4}, {"t": "photo", "src": "assets/photos/p044.webp", "label": "April 2026", "ch": 4}, {"t": "photo", "src": "assets/photos/p045.webp", "label": "April 2026", "ch": 4}, {"t": "photo", "src": "assets/photos/p046.webp", "label": "April 2026", "ch": 4}, {"t": "photo", "src": "assets/photos/p047.webp", "label": "April 2026", "ch": 4}, {"t": "photo", "src": "assets/photos/p048.webp", "label": "April 2026", "ch": 4}, {"t": "photo", "src": "assets/photos/p049.webp", "label": "April 2026", "ch": 5}, {"t": "photo", "src": "assets/photos/p050.webp", "label": "April 2026", "ch": 5}, {"t": "photo", "src": "assets/photos/p051.webp", "label": "April 2026", "ch": 5}, {"t": "photo", "src": "assets/photos/p052.webp", "label": "April 2026", "ch": 5}, {"t": "photo", "src": "assets/photos/p053.webp", "label": "April 2026", "ch": 5}, {"t": "photo", "src": "assets/photos/p054.webp", "label": "April 2026", "ch": 5}, {"t": "photo", "src": "assets/photos/p055.webp", "label": "April 2026", "ch": 5}, {"t": "photo", "src": "assets/photos/p056.webp", "label": "April 2026", "ch": 5}, {"t": "photo", "src": "assets/photos/p057.webp", "label": "April 2026", "ch": 5}, {"t": "photo", "src": "assets/photos/p058.webp", "label": "April 2026", "ch": 5}, {"t": "photo", "src": "assets/photos/p059.webp", "label": "April 2026", "ch": 5}, {"t": "photo", "src": "assets/photos/p060.webp", "label": "April 2026", "ch": 5}, {"t": "photo", "src": "assets/photos/p061.webp", "label": "April 2026", "ch": 5}, {"t": "photo", "src": "assets/photos/p062.webp", "label": "April 2026", "ch": 5}, {"t": "photo", "src": "assets/photos/p063.webp", "label": "April 2026", "ch": 5}, {"t": "photo", "src": "assets/photos/p064.webp", "label": "April 2026", "ch": 5}, {"t": "photo", "src": "assets/photos/p065.webp", "label": "April 2026", "ch": 5}, {"t": "photo", "src": "assets/photos/p066.webp", "label": "April 2026", "ch": 5}, {"t": "photo", "src": "assets/photos/p067.webp", "label": "April 2026", "ch": 5}, {"t": "photo", "src": "assets/photos/p068.webp", "label": "April 2026", "ch": 5}, {"t": "photo", "src": "assets/photos/p069.webp", "label": "April 2026", "ch": 5}, {"t": "video", "src": "assets/videos/v02.mp4", "poster": "assets/posters/v02.webp", "label": "April 2026", "ch": 5}, {"t": "video", "src": "assets/videos/v03.mp4", "poster": "assets/posters/v03.webp", "label": "April 2026", "ch": 5}, {"t": "video", "src": "assets/videos/v04.mp4", "poster": "assets/posters/v04.webp", "label": "April 2026", "ch": 5}, {"t": "video", "src": "assets/videos/v05.mp4", "poster": "assets/posters/v05.webp", "label": "April 2026", "ch": 5}, {"t": "video", "src": "assets/videos/v06.mp4", "poster": "assets/posters/v06.webp", "label": "April 2026", "ch": 5}, {"t": "video", "src": "assets/videos/v07.mp4", "poster": "assets/posters/v07.webp", "label": "April 2026", "ch": 5}, {"t": "video", "src": "assets/videos/v08.mp4", "poster": "assets/posters/v08.webp", "label": "April 2026", "ch": 5}, {"t": "video", "src": "assets/videos/v09.mp4", "poster": "assets/posters/v09.webp", "label": "April 2026", "ch": 5}, {"t": "photo", "src": "assets/photos/p070.webp", "label": "April 2026", "ch": 6}, {"t": "photo", "src": "assets/photos/p071.webp", "label": "April 2026", "ch": 6}, {"t": "photo", "src": "assets/photos/p072.webp", "label": "April 2026", "ch": 6}, {"t": "photo", "src": "assets/photos/p073.webp", "label": "April 2026", "ch": 6}, {"t": "photo", "src": "assets/photos/p074.webp", "label": "April 2026", "ch": 6}, {"t": "photo", "src": "assets/photos/p075.webp", "label": "April 2026", "ch": 6}, {"t": "photo", "src": "assets/photos/p076.webp", "label": "April 2026", "ch": 6}, {"t": "photo", "src": "assets/photos/p077.webp", "label": "April 2026", "ch": 6}, {"t": "photo", "src": "assets/photos/p078.webp", "label": "April 2026", "ch": 6}, {"t": "photo", "src": "assets/photos/p079.webp", "label": "April 2026", "ch": 6}, {"t": "photo", "src": "assets/photos/p080.webp", "label": "April 2026", "ch": 6}, {"t": "photo", "src": "assets/photos/p081.webp", "label": "April 2026", "ch": 6}, {"t": "photo", "src": "assets/photos/p082.webp", "label": "April 2026", "ch": 6}, {"t": "photo", "src": "assets/photos/p083.webp", "label": "April 2026", "ch": 6}, {"t": "photo", "src": "assets/photos/p084.webp", "label": "April 2026", "ch": 6}, {"t": "photo", "src": "assets/photos/p085.webp", "label": "April 2026", "ch": 6}, {"t": "video", "src": "assets/videos/v10.mp4", "poster": "assets/posters/v10.webp", "label": "April 2026", "ch": 6}, {"t": "video", "src": "assets/videos/v11.mp4", "poster": "assets/posters/v11.webp", "label": "April 2026", "ch": 6}];
 const archive=document.getElementById('archive');
-let current=MEDIA, idx=0;
+let filtered=MEDIA, current=MEDIA, idx=0;
 function render(filter){
-  current=MEDIA.filter(m=>filter==='all'||m.t===filter);
-  archive.innerHTML=current.map((m,i)=>`<figure class="card"><button data-i="${i}" aria-label="Buka kenangan ${m.label}"><img src="${m.t==='video'?m.poster:m.src}" alt="Kenangan Riza dan Surya, ${m.label}" loading="lazy" decoding="async">${m.t==='video'?'<span class="play">▶</span>':''}<span class="tag">${m.t==='video'?'Video · ':''}${m.label}</span></button></figure>`).join('');
-  archive.querySelectorAll('button').forEach(b=>b.onclick=()=>openLb(+b.dataset.i));
+  filtered=MEDIA.filter(m=>filter==='all'||m.t===filter);
+  archive.innerHTML=filtered.map((m,i)=>`<figure class="card"><button data-i="${i}" aria-label="Buka kenangan ${m.label}"><img data-preview="${m.t==='video'?m.poster:m.src}" alt="Kenangan Riza dan Surya, ${m.label}" loading="lazy" decoding="async">${m.t==='video'?'<span class="play">▶</span>':''}<span class="tag">${m.t==='video'?'Video · ':''}${m.label}</span></button></figure>`).join('');
+  archive.querySelectorAll('button').forEach(b=>b.onclick=()=>openLb(+b.dataset.i,filtered));
 }
 render('all');
 document.querySelectorAll('[data-filter]').forEach(c=>c.onclick=()=>{
@@ -221,21 +243,25 @@ const dlg=document.getElementById('lightbox'), lbMedia=document.getElementById('
 function show(){
   const m=current[idx]; if(!m)return;
   lbMedia.innerHTML=m.t==='video'
-    ?`<video src="${m.src}" poster="${m.poster}" controls playsinline autoplay></video>`
-    :`<img src="${m.src}" alt="Kenangan Riza dan Surya, ${m.label}">`;
+    ?`<video data-movie="${m.src}" data-preview="${m.poster}" playsinline preload="none"></video>`
+    :`<img data-preview="${m.src}" alt="Kenangan Riza dan Surya, ${m.label}">`;
   lbLabel.textContent=m.label+' · '+(idx+1)+'/'+current.length;
 }
-function openLb(i){idx=i;show();if(!dlg.open)dlg.showModal();}
-document.getElementById('randomBtn').onclick=()=>openLb(Math.floor(Math.random()*current.length));
+function openLb(i,list){
+  current=list;idx=i;
+  dlg.dispatchEvent(new Event('mylovely:open'));
+  show();if(!dlg.open)dlg.showModal();
+}
+document.getElementById('randomBtn').onclick=()=>openLb(Math.floor(Math.random()*filtered.length),filtered);
 document.getElementById('lbPrev').onclick=()=>{idx=(idx-1+current.length)%current.length;show();};
 document.getElementById('lbNext').onclick=()=>{idx=(idx+1)%current.length;show();};
 document.getElementById('lbClose').onclick=()=>dlg.close();
 dlg.addEventListener('close',()=>{lbMedia.innerHTML='';});
 dlg.addEventListener('click',e=>{if(e.target===dlg)dlg.close();});
 document.querySelectorAll('[data-open]').forEach(b=>b.onclick=()=>{
-  const src=b.dataset.open; let i=MEDIA.findIndex(m=>m.src===src);
-  current=MEDIA; if(i<0){current=[{t:'photo',src,label:b.dataset.label}];i=0;}
-  openLb(i);
+  const buttons=[...b.closest('.strip').querySelectorAll('[data-open]')];
+  const chapter=buttons.map(el=>({t:'photo',src:el.dataset.open,label:el.dataset.label}));
+  openLb(buttons.indexOf(b),chapter);
 });
 const dots=document.getElementById('dots');
 for(let i=0;i<6;i++){const d=document.createElement('span');d.className='dot';dots.appendChild(d);}
@@ -253,64 +279,7 @@ document.getElementById('heartBtn').onclick=e=>{
     setTimeout(()=>s.remove(),1450);}
 };
 document.getElementById('eggBtn').onclick=()=>document.getElementById('egg').classList.toggle('show');
-document.querySelectorAll('.reel video').forEach(v=>v.addEventListener('play',()=>{
-  document.querySelectorAll('video').forEach(o=>{if(o!==v)o.pause();});
-}));
 </script>
-<script>
-// Media tersimpan ter-encode di assets-b64/ (upload via API teks); decode di browser jadi blob.
-(function(){
-  const PARTS={'assets/videos/v05.mp4':2,'assets/videos/v06.mp4':2,'assets/videos/v07.mp4':2,'assets/videos/v08.mp4':4,'assets/videos/v09.mp4':5};
-  const cache=new Map();
-  function b64ToBlob(b64,type){
-    const bin=atob(b64), bytes=new Uint8Array(bin.length);
-    for(let i=0;i<bin.length;i++)bytes[i]=bin.charCodeAt(i);
-    return new Blob([bytes],{type});
-  }
-  function load(path){
-    if(cache.has(path))return cache.get(path);
-    const base='assets-b64/'+path.slice('assets/'.length)+'.b64';
-    const n=PARTS[path]||0;
-    const urls=n?Array.from({length:n},(_,i)=>base+'.part'+String(i).padStart(2,'0')):[base];
-    const p=Promise.all(urls.map(u=>fetch(u).then(r=>{if(!r.ok)throw new Error(u+' '+r.status);return r.text();})))
-      .then(parts=>URL.createObjectURL(b64ToBlob(parts.join('').trim(),path.endsWith('.mp4')?'video/mp4':'image/webp')));
-    cache.set(path,p); return p;
-  }
-  const io=new IntersectionObserver(es=>es.forEach(e=>{
-    if(!e.isIntersecting)return; io.unobserve(e.target);
-    const el=e.target, path=el.dataset.b64; if(!path)return;
-    load(path).then(url=>{ if(el.tagName==='IMG')el.src=url; else el.poster=url; }).catch(()=>{});
-  }),{rootMargin:'700px'});
-  const vio=new IntersectionObserver(es=>es.forEach(e=>{
-    if(!e.isIntersecting)return; vio.unobserve(e.target);
-    const v=e.target; if(!v.dataset.b64Src||v.src)return;
-    load(v.dataset.b64Src).then(url=>{if(!v.src){v.src=url; v.load();} v.controls=true;}).catch(()=>{});
-  }),{rootMargin:'250px'});
-  function watch(root){
-    root.querySelectorAll('img[src^="assets/"]').forEach(img=>{
-      if(img.dataset.b64)return; img.dataset.b64=img.getAttribute('src'); img.removeAttribute('src'); io.observe(img);
-    });
-    root.querySelectorAll('video[poster^="assets/"]').forEach(v=>{
-      if(v.dataset.b64Poster)return; v.dataset.b64Poster=v.getAttribute('poster'); v.dataset.b64=v.dataset.b64Poster; v.removeAttribute('poster'); io.observe(v);
-    });
-    root.querySelectorAll('video[src^="assets/"]').forEach(v=>{
-      if(v.dataset.b64Src)return; v.dataset.b64Src=v.getAttribute('src'); v.removeAttribute('src'); if(!v.closest('#lightbox'))v.controls=false;
-      if(v.autoplay||v.closest('#lightbox')){
-        load(v.dataset.b64Src).then(url=>{v.src=url; v.load(); v.play&&v.play().catch(()=>{});}).catch(()=>{});
-      }else{
-        vio.observe(v);
-      }
-    });
-  }
-  watch(document);
-  new MutationObserver(ms=>ms.forEach(m=>m.addedNodes.forEach(n=>{if(n.nodeType===1)watch(n.parentNode||document);}))).observe(document.body,{childList:true,subtree:true});
-  document.addEventListener('click',e=>{
-    const v=e.target.closest&&e.target.closest('video');
-    if(!v||!v.dataset.b64Src||v.src)return;
-    e.preventDefault();
-    load(v.dataset.b64Src).then(url=>{v.src=url; v.load(); v.controls=true; v.play().catch(()=>{});}).catch(()=>{});
-  },true);
-})();
-</script>
+<script src="./media-mylovely.js"></script>
 </body>
 </html>

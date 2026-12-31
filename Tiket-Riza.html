@@ -60,9 +60,13 @@ button:focus-visible,a:focus-visible{outline:3px solid #ba5424;outline-offset:4p
 #letter:focus,#front:focus,#date:focus{outline:none}
 @keyframes turn{from{opacity:.4;transform:perspective(800px) rotateY(-68deg)}to{opacity:1;transform:perspective(800px) rotateY(0)}}
 @keyframes press{0%{scale:2;opacity:0}60%{scale:.92;opacity:1}100%{scale:1}}
+@keyframes trainRide{0%{transform:translate(0,0)}18%{transform:translate(26px,-1.5px)}38%{transform:translate(40px,0)}58%{transform:translate(8px,-1.5px)}78%{transform:translate(-34px,0)}100%{transform:translate(0,0)}}
+@keyframes windowGlow{0%,100%{opacity:1}50%{opacity:.82}}
 @media(prefers-reduced-motion:no-preference){
 .turn{animation:turn .38s ease-out}
 #stamp{animation:press .44s .1s both}
+.moving{animation:trainRide 9s ease-in-out infinite;will-change:transform}
+.moving rect[fill="#ffcf4c"]{animation:windowGlow 2.6s ease-in-out infinite}
 }
 @media(max-height:710px){body{padding-top:max(13px,env(safe-area-inset-top));padding-bottom:max(13px,env(safe-area-inset-bottom))}.brand{margin-bottom:10px}.top{padding-block:11px}.body{padding-block:17px}#letter{font-size:1.06rem;line-height:1.39}.tools{margin-top:6px}.route{margin-top:15px;padding-top:14px}}
 @media(max-width:345px){.route{gap:8px}strong{font-size:.91rem}.top{font-size:.68rem}.note{font-size:.89rem}}
